@@ -30,6 +30,9 @@ spec:
   values:
     crds:
       enabled: true
+    extraArgs:
+      - --dns01-recursive-nameservers-only
+      - --dns01-recursive-nameservers=1.1.1.1:53,9.9.9.9:53 # TODO: Remove 1.1.1.1 once it goes offline in Belgium
 ---
 # Applied separately: retries until the cert-manager CRDs exist
 apiVersion: kustomize.toolkit.fluxcd.io/v1
