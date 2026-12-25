@@ -50,7 +50,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: opencloud
-          image: opencloudeu/opencloud:9.3.0
+          image: opencloudeu/opencloud:9.1.2
           command: ["/bin/sh", "-c"]
           # init fails harmlessly once the config exists
           args: ["opencloud init --insecure false || true; exec opencloud server"]
