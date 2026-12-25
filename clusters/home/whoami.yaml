@@ -60,10 +60,17 @@ kind: Ingress
 metadata:
   name: whoami
   namespace: whoami
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
 spec:
   ingressClassName: traefik
+  tls:
+    - hosts:
+        - whoami.k3s.hasselt1.jonasclaes.dev
+      secretName: whoami-tls
   rules:
-    - http:
+    - host: whoami.k3s.hasselt1.jonasclaes.dev
+      http:
         paths:
           - path: /
             pathType: Prefix
