@@ -32,6 +32,16 @@ spec:
       defaultClassReplicaCount: 3
     defaultSettings:
       nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
+      taintToleration: node-role.kubernetes.io/control-plane:NoSchedule
+    longhornManager:
+      tolerations: &controlPlane
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+    longhornDriver:
+      tolerations: *controlPlane
+    longhornUI:
+      tolerations: *controlPlane
 ---
 # The longhorn-basic-auth secret is created by hand, it is not stored in git:
 # kubectl -n longhorn-system create secret generic longhorn-basic-auth \
