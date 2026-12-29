@@ -1,0 +1,15 @@
+# Separate from flux-system, so it can retry until the operator's CRDs exist
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: postgres
+  namespace: flux-system
+spec:
+  interval: 10m
+  retryInterval: 1m
+  path: ./databases/postgres
+  # removing files from git must not delete the database
+  prune: false
+  sourceRef:
+    kind: GitRepository
+    name: flux-system
